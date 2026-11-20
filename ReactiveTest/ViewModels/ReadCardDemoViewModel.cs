@@ -4,6 +4,7 @@ using System.Linq;
 using System.Reactive.Linq;
 using System.Threading;
 using System.Threading.Tasks;
+using ReactiveUI.Binding;
 using ReactiveUI.SourceGenerators;
 
 namespace ReactiveTest.ViewModels;

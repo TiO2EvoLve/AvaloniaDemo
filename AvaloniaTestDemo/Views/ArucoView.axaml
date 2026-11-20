@@ -61,9 +61,6 @@
             <TextBlock x:Name="StatusText"
                        FontWeight="SemiBold"
                        Text="准备中..." />
-            <TextBlock Opacity="0.7"
-                       TextWrapping="Wrap"
-                       Text="提示：打印或用手机显示 ArUco 标记（默认 4x4_50 字典，ID 0~49）对准摄像头，识别到的标记会用绿色轮廓框出并标注 ID。若打开的不是前置摄像头，请切换“摄像头”序号（0 通常是前置）。" />
         </StackPanel>
     </Grid>
 

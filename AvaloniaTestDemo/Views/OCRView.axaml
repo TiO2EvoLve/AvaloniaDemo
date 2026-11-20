@@ -1,14 +1,98 @@
-﻿<UserControl xmlns="https://github.com/avaloniaui"
+<UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             mc:Ignorable="d" d:DesignWidth="1100" d:DesignHeight="700"
              xmlns:vm="clr-namespace:AvaloniaTestDemo.Views"
              x:DataType="vm:OCRViewModel"
              x:Class="AvaloniaTestDemo.Views.OCRView">
-    
+
     <Design.DataContext>
         <vm:OCRViewModel/>
     </Design.DataContext>
-    
+
+    <Grid RowDefinitions="Auto,*" Margin="12">
+
+        <!--  工具栏  -->
+        <StackPanel Grid.Row="0"
+                    Margin="0,0,0,10"
+                    Orientation="Horizontal"
+                    Spacing="10">
+            <Button x:Name="ToggleButton"
+                    MinWidth="72"
+                    Click="OnToggleClick"
+                    Content="停止" />
+            <TextBlock Margin="8,0,0,0"
+                       VerticalAlignment="Center"
+                       Text="摄像头" />
+            <ComboBox x:Name="CameraComboBox"
+                      MinWidth="120"
+                      VerticalAlignment="Center"
+                      SelectionChanged="OnCameraChanged" />
+            <TextBlock x:Name="StatusText"
+                       Margin="8,0,0,0"
+                       VerticalAlignment="Center"
+                       Text="准备中..." />
+        </StackPanel>
+
+        <Grid Grid.Row="1" ColumnDefinitions="*,330" ColumnSpacing="12">
+
+            <!--  摄像头预览（绘制识别到的数字区域）  -->
+            <Border Grid.Column="0"
+                    Background="#101010"
+                    ClipToBounds="True"
+                    CornerRadius="8">
+                <Panel>
+                    <Image x:Name="FrameImage" Stretch="Uniform" />
+                    <TextBlock x:Name="PlaceholderText"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Center"
+                               FontSize="16"
+                               Foreground="#80FFFFFF"
+                               Text="正在打开摄像头..." />
+                </Panel>
+            </Border>
+
+            <!--  识别结果  -->
+            <Border Grid.Column="1"
+                    Padding="16"
+                    Background="{DynamicResource SukiCardBackground}"
+                    CornerRadius="8">
+                <ScrollViewer>
+                    <StackPanel Spacing="8">
+                        <TextBlock FontWeight="Bold"
+                                   Opacity="0.7"
+                                   Text="识别到的数字" />
+                        <TextBlock x:Name="DigitsText"
+                                   FontSize="34"
+                                   FontWeight="Bold"
+                                   Text="—"
+                                   TextWrapping="Wrap" />
+
+                        <Separator Margin="0,8" />
+
+                        <TextBlock FontWeight="Bold"
+                                   Opacity="0.7"
+                                   Text="识别文本" />
+                        <TextBlock x:Name="RawText"
+                                   Opacity="0.85"
+                                   Text="（等待识别）"
+                                   TextWrapping="Wrap" />
+
+                        <TextBlock x:Name="InfoText"
+                                   Margin="0,8,0,0"
+                                   FontSize="12"
+                                   Opacity="0.6" />
+
+                        <TextBlock Margin="0,16,0,0"
+                                   FontSize="12"
+                                   Opacity="0.6"
+                                   TextWrapping="Wrap"
+                                   Text="提示：把印有数字的物体（包装盒、瓶身、卡片、标签等）放到镜头前 20~40cm，保持光线充足、数字尽量正对镜头；识别结果每秒刷新多次。" />
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+        </Grid>
+    </Grid>
+
 </UserControl>

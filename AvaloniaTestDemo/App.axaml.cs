@@ -120,6 +120,7 @@ public class App : Application
                 .AddView<DeepSeekView, DeepSeekViewModel>(services)
                 .AddView<DownloaderView, DownloaderViewModel>(services)
                 .AddView<ArucoView, ArucoViewModel>(services)
+                .AddView<OCRView, OCRViewModel>(services)
             ;
     }
 

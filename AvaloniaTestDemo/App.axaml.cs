@@ -119,6 +119,7 @@ public class App : Application
                 .AddView<WorkFlowView, WorkFlowViewModel>(services)
                 .AddView<DeepSeekView, DeepSeekViewModel>(services)
                 .AddView<DownloaderView, DownloaderViewModel>(services)
+                .AddView<ArucoView, ArucoViewModel>(services)
             ;
     }
 

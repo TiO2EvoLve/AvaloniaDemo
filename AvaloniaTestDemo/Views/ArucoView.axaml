@@ -1,0 +1,70 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="1000" d:DesignHeight="650"
+             xmlns:vm="clr-namespace:AvaloniaTestDemo.Views"
+             x:DataType="vm:ArucoViewModel"
+             x:Class="AvaloniaTestDemo.Views.ArucoView">
+
+    <Design.DataContext>
+        <vm:ArucoViewModel/>
+    </Design.DataContext>
+
+    <Grid RowDefinitions="Auto,*,Auto" Margin="12">
+
+        <!--  工具栏：启动/停止、字典、摄像头序号  -->
+        <StackPanel Grid.Row="0"
+                    Margin="0,0,0,10"
+                    Orientation="Horizontal"
+                    Spacing="10">
+            <Button x:Name="ToggleButton"
+                    MinWidth="72"
+                    Click="OnToggleClick"
+                    Content="停止" />
+            <TextBlock Margin="8,0,0,0"
+                       VerticalAlignment="Center"
+                       Text="字典" />
+            <ComboBox x:Name="DictionaryComboBox"
+                      MinWidth="170"
+                      VerticalAlignment="Center"
+                      SelectionChanged="OnDictionaryChanged" />
+            <TextBlock Margin="8,0,0,0"
+                       VerticalAlignment="Center"
+                       Text="摄像头" />
+            <ComboBox x:Name="CameraComboBox"
+                      MinWidth="120"
+                      VerticalAlignment="Center"
+                      SelectionChanged="OnCameraChanged" />
+        </StackPanel>
+
+        <!--  摄像头预览画面  -->
+        <Border Grid.Row="1"
+                Background="#101010"
+                ClipToBounds="True"
+                CornerRadius="8">
+            <Panel>
+                <Image x:Name="FrameImage" Stretch="Uniform" />
+                <TextBlock x:Name="PlaceholderText"
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Center"
+                           FontSize="16"
+                           Foreground="#80FFFFFF"
+                           Text="正在打开摄像头..." />
+            </Panel>
+        </Border>
+
+        <!--  状态与提示  -->
+        <StackPanel Grid.Row="2"
+                    Margin="0,8,0,0"
+                    Spacing="4">
+            <TextBlock x:Name="StatusText"
+                       FontWeight="SemiBold"
+                       Text="准备中..." />
+            <TextBlock Opacity="0.7"
+                       TextWrapping="Wrap"
+                       Text="提示：打印或用手机显示 ArUco 标记（默认 4x4_50 字典，ID 0~49）对准摄像头，识别到的标记会用绿色轮廓框出并标注 ID。若打开的不是前置摄像头，请切换“摄像头”序号（0 通常是前置）。" />
+        </StackPanel>
+    </Grid>
+
+</UserControl>

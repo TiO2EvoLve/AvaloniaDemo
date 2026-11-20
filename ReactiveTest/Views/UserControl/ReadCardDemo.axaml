@@ -13,18 +13,15 @@
     
     <Grid>
         <StackPanel Margin="25" Spacing="15">
-
             <TextBlock
                 Text="智能卡设备管理"
                 FontSize="26"
                 FontWeight="Bold"/>
-
             <!-- 设备状态 -->
             <Border
                 Padding="15"
                 CornerRadius="8"
                 Background="#E8F1FA">
-
                 <StackPanel Spacing="5">
                     <TextBlock Text="当前设备状态"/>
                     <TextBlock
@@ -32,7 +29,6 @@
                         FontSize="22"
                         FontWeight="Bold"/>
                 </StackPanel>
-
             </Border>
 
             <!-- 模拟设备状态 -->
@@ -41,16 +37,14 @@
             <CheckBox
                 Content="设备已连接"
                 IsChecked="{Binding IsConnected, Mode=TwoWay}"/>
-
             <CheckBox
                 Content="身份认证通过"
                 IsChecked="{Binding IsAuthenticated, Mode=TwoWay}"/>
-
             <!-- 设备搜索 -->
             <TextBlock Text="设备列表" FontWeight="Bold"/>
 
             <TextBox
-                Watermark="搜索设备..."
+                PlaceholderText="搜索设备..."
                 Text="{Binding SearchText, Mode=TwoWay}"/>
             <ItemsControl Background="AntiqueWhite" ItemsSource="{Binding FilteredDevices}">
                 <ItemsControl.ItemTemplate>
@@ -81,7 +75,6 @@
                     <TextBlock
                         Text="操作结果"
                         FontWeight="Bold"/>
-
                     <TextBlock Text="{Binding Result}"/>
                 </StackPanel>
 

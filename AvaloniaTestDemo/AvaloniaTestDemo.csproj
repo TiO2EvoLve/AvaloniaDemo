@@ -45,7 +45,10 @@
         <PackageReference Include="Microsoft.Extensions.Logging" Version="11.0.0" />
         <PackageReference Include="NetSparkleUpdater.SparkleUpdater" Version="3.1.0" />
         <PackageReference Include="NetSparkleUpdater.UI.Avalonia" Version="3.1.0" />
-        <PackageReference Include="QRCoder" Version="1.8.1" />
+        <PackageReference Include="OpenCvSharp5" Version="5.1.0.20261115" />
+        <PackageReference Include="OpenCvSharp5.AvaloniaExtensions" Version="5.1.0.20261115" />
+        <PackageReference Include="OpenCvSharp5.Windows" Version="5.1.0.20261115" />
+        <PackageReference Include="QRCoder" Version="1.9.0" />
         <PackageReference Include="ReactiveUI.Avalonia" Version="12.1.7" />
         <PackageReference Include="Stateless" Version="5.20.1" />
         <PackageReference Include="SukiUI" Version="7.0.1" />

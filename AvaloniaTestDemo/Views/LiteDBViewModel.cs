@@ -182,7 +182,11 @@ public class AppDatabase : IDisposable
 
         var databasePath = Path.Combine(directory, "data.db");
 
-        _database = new LiteDatabase(databasePath);
+        _database = new LiteDatabase(new ConnectionString
+        {
+            Filename = databasePath,
+            Connection = ConnectionType.Shared
+        });
 
         // Name 建立索引
         Users.EnsureIndex(x => x.Name);

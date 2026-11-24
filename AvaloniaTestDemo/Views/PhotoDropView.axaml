@@ -8,7 +8,8 @@
              x:Class="AvaloniaTestDemo.Views.PhotoDropView">
     <Border
         Margin="20" BorderBrush="Lavender" BorderThickness="1" CornerRadius="20"
-        DragDrop.AllowDrop="True" BoxShadow="0 4 12 0 #40000000"
+        DragDrop.AllowDrop="True"
+        BoxShadow="0 4 12 0 #40000000"
         DragDrop.DragOver="DropZone_DragOver"
         DragDrop.Drop="DropZone_Drop" Background="Transparent">
         <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">

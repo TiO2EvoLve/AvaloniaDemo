@@ -31,7 +31,6 @@
             <PrivateAssets Condition="'$(Configuration)' != 'Debug'">All</PrivateAssets>
         </PackageReference>
         <PackageReference Include="Avalonia.Xaml.Behaviors" Version="11.3.0.6" />
-        <PackageReference Include="CalcBinding" Version="2.5.2" />
         <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
         <PackageReference Include="Downloader" Version="7.1.0" />
         <PackageReference Include="DynamicData" Version="9.5.0" />
@@ -49,10 +48,9 @@
         <PackageReference Include="OpenCvSharp5.AvaloniaExtensions" Version="5.1.0.20261115" />
         <PackageReference Include="OpenCvSharp5.Windows" Version="5.1.0.20261115" />
         <PackageReference Include="QRCoder" Version="1.9.0" />
-        <PackageReference Include="ReactiveUI.Avalonia" Version="12.1.7" />
-        <PackageReference Include="Stateless" Version="5.20.1" />
+        <PackageReference Include="ReactiveUI.Avalonia" Version="12.1.9" />
+        <PackageReference Include="Stateless" Version="5.21.0" />
         <PackageReference Include="SukiUI" Version="7.0.1" />
-        <PackageReference Include="System.Reactive" Version="7.0.0" />
         <PackageReference Include="Tesseract" Version="5.2.0" />
         <PackageReference Include="Tesseract.Data.English" Version="4.0.0" />
         <PackageReference Include="WorkflowCore" Version="3.22.0" />

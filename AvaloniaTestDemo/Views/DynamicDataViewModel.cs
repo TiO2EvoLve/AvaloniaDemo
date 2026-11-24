@@ -40,7 +40,6 @@ public partial class DynamicDataViewModel : DemoPageBase
             // 📊 自动排序
             .Sort(SortExpressionComparer<Person>
                 .Ascending(p => p.Age))
-
             // 🔗 绑定到 UI
             .Bind(out _filtered)
             .Subscribe();

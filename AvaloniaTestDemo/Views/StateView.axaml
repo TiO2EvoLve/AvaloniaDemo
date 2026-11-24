@@ -1,0 +1,45 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             xmlns:vm="clr-namespace:AvaloniaTestDemo.Views"
+             xmlns:conv="clr-namespace:AvaloniaTestDemo.Conv"
+             x:DataType="vm:StateViewModel"
+             x:Class="AvaloniaTestDemo.Views.StateView">
+
+    <Design.DataContext>
+        <vm:StateViewModel />
+    </Design.DataContext>
+    
+    <UserControl.Resources>
+        <conv:NetworkStatusBrushConverter
+            x:Key="NetworkStatusConverter"/>
+    </UserControl.Resources>
+    
+    <Grid>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center"
+                    Spacing="8"
+                    VerticalAlignment="Center">
+
+            <Grid Width="14" Height="14">
+
+                <!-- 外部光晕 -->
+                <Ellipse Fill="{Binding IsOnline,
+            Converter={StaticResource NetworkStatusConverter}}"
+                         Opacity="0.2"
+                         Margin="-2" />
+
+                <!-- 核心指示灯 -->
+                <Ellipse Fill="{Binding IsOnline,
+            Converter={StaticResource NetworkStatusConverter}}"
+                         Margin="2" />
+
+            </Grid>
+
+            <TextBlock Text="{Binding StatusText}"
+                       VerticalAlignment="Center" />
+
+        </StackPanel>
+    </Grid>
+</UserControl>

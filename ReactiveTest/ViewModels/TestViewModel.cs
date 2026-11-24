@@ -1,7 +1,5 @@
 using ReactiveUI.Binding;
-
 namespace ReactiveTest.ViewModels;
-
 using System;
 using ReactiveUI.SourceGenerators;
 

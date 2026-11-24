@@ -12,17 +12,5 @@
         <vm:TestViewModel />
     </Design.DataContext>
     
-        <Border x:Name="DropZone"
-                DragDrop.AllowDrop="True"
-                Background="#F5F5F5" CornerRadius="8"
-                Padding="40" Margin="20"
-                BorderBrush="DarkGray" BorderThickness="1">
-            <StackPanel Spacing="8" HorizontalAlignment="Center">
-                <TextBlock Text="Drop text or files here"
-                           HorizontalAlignment="Center" />
-                <TextBlock x:Name="StatusText" Foreground="Gray"
-                           HorizontalAlignment="Center" />
-            </StackPanel>
-        </Border>
 
 </UserControl>

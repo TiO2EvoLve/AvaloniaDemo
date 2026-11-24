@@ -36,6 +36,7 @@ public class App : Application
             var services = new ServiceCollection();
             
             services.AddSingleton(desktop);
+            services.AddSingleton<NetworkMonitorService>();
             // ==========================================
             // 注册WorkflowCore
             // ==========================================
@@ -121,6 +122,7 @@ public class App : Application
                 .AddView<DownloaderView, DownloaderViewModel>(services)
                 .AddView<ArucoView, ArucoViewModel>(services)
                 .AddView<OCRView, OCRViewModel>(services)
+                .AddView<StateView, StateViewModel>(services)
             ;
     }
 

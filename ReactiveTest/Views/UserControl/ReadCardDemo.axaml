@@ -77,7 +77,6 @@
                         FontWeight="Bold"/>
                     <TextBlock Text="{Binding Result}"/>
                 </StackPanel>
-
             </Border>
 
         </StackPanel>

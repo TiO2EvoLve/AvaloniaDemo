@@ -2,26 +2,30 @@
     xmlns="https://github.com/avaloniaui"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:vm="using:ReactiveTest.ViewModels"
-    xmlns:userControl="clr-namespace:ReactiveTest.Views.UserControl"
     x:Class="ReactiveTest.Views.MainWindow"
     x:DataType="vm:MainViewModel"
-    Title="ReactiveTest">
+    Title="ReactiveTest - Sextant Navigation"
+    Width="900"
+    Height="640">
 
-    <Window.DataTemplates>
-        <DataTemplate DataType="vm:ReadCardDemoViewModel">
-            <userControl:ReadCardDemo />
-        </DataTemplate>
-        <DataTemplate DataType="vm:TestViewModel">
-            <userControl:Test />
-        </DataTemplate>
-    </Window.DataTemplates>
-
+    <!--
+        外壳只负责工具栏；页面栈由 Sextant 的 NavigationView 承载，
+        在 MainWindow 的构造函数里注入到 NavigationHost。
+    -->
     <Grid RowDefinitions="Auto, *" RowSpacing="10">
-        <StackPanel Orientation="Horizontal" Margin="10" Spacing="10">
+        <StackPanel
+            Margin="10"
+            Orientation="Horizontal"
+            Spacing="10">
             <Button Command="{Binding NavigateCommand}" CommandParameter="readcard">Read Card</Button>
             <Button Command="{Binding NavigateCommand}" CommandParameter="test">TEST</Button>
+            <Button Command="{Binding GoBackCommand}">返回</Button>
+            <Button Command="{Binding GoHomeCommand}">回首页</Button>
         </StackPanel>
-        <UserControl Grid.Row="1" Content="{Binding CurrentPage}"></UserControl>
+
+        <ContentControl
+            x:Name="NavigationHost"
+            Grid.Row="1" />
     </Grid>
 
 </Window>

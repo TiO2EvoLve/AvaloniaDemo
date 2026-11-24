@@ -4,7 +4,7 @@ using System.Linq;
 using System.Reactive.Linq;
 using System.Threading;
 using System.Threading.Tasks;
-using ReactiveUI.Binding;
+using ReactiveUI.Binding.Reactive;
 using ReactiveUI.SourceGenerators;
 
 namespace ReactiveTest.ViewModels;
@@ -46,7 +46,7 @@ public partial class ReadCardDemoViewModel: ViewModelBase
 
     [ObservableAsProperty]
     public partial string Status { get; }
-    
+
     private readonly ObservableAsPropertyHelper<ObservableCollection<string>> _filteredDevices;
     public ObservableCollection<string> FilteredDevices => _filteredDevices.Value;
 
@@ -57,7 +57,7 @@ public partial class ReadCardDemoViewModel: ViewModelBase
     private readonly IObservable<bool> _canRead;
 
     #endregion
-    
+
     public ReadCardDemoViewModel()
     {
         // 1. 设备状态：组合三个属性
@@ -83,7 +83,7 @@ public partial class ReadCardDemoViewModel: ViewModelBase
         _filteredDevices = this.WhenAnyValue(x => x.SearchText)
             .Select(keyword =>
             {
-                var result = _devices.Where(d => 
+                var result = _devices.Where(d =>
                     d.Contains(keyword ?? "", StringComparison.OrdinalIgnoreCase)).ToList();
                 return new ObservableCollection<string>(result);
             })

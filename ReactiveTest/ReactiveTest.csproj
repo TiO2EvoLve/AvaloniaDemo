@@ -21,10 +21,12 @@
             <IncludeAssets Condition="'$(Configuration)' != 'Debug'">None</IncludeAssets>
             <PrivateAssets Condition="'$(Configuration)' != 'Debug'">All</PrivateAssets>
         </PackageReference>
-        <PackageReference Include="ReactiveUI.Avalonia" Version="12.1.9" />
-        <PackageReference Include="ReactiveUI.Avalonia.DryIoc" Version="12.1.9" />
+        <!-- Sextant 5 targets the System.Reactive flavoured ReactiveUI packages,
+             so the app must use the *.Reactive variants as well. -->
+        <PackageReference Include="ReactiveUI.Avalonia.Reactive" Version="12.1.7" />
+        <PackageReference Include="ReactiveUI.Avalonia.DryIoc.Reactive" Version="12.1.7" />
+        <PackageReference Include="Sextant.Avalonia" Version="5.0.1" />
         <PackageReference Include="System.Reactive" Version="7.0.0" />
-        <PackageReference Include="System.Reactive.Linq" Version="6.1.0" />
     </ItemGroup>
 
     <ItemGroup>
